@@ -8,6 +8,16 @@ from storage.memory import InMemoryStorage
 from dataclasses import replace
 
 
+ # ファイルの先頭付近、クラス定義の外に置く
+_VALID_TRANSITIONS: dict[TaskStatus, list[TaskStatus]] = {                                                                                                                
+    TaskStatus.TODO:        [TaskStatus.IN_PROGRESS, TaskStatus.CANCELLED],
+    TaskStatus.IN_PROGRESS: [TaskStatus.REVIEW, TaskStatus.TODO, TaskStatus.CANCELLED],                                                                                   
+    TaskStatus.REVIEW:      [TaskStatus.DONE, TaskStatus.IN_PROGRESS],
+    TaskStatus.DONE:        [],                                                                                                                                           
+    TaskStatus.CANCELLED:   [],
+}      
+  
+  
 # タスクを追加・取得・更新・削除できるか
 # DONE → TODO を試みると例外が出るか
 class TaskRepository(ABC):
@@ -60,20 +70,21 @@ class InMemoryTaskRepository(TaskRepository):
             tasks = [task for task in tasks if task.project_id == project_id]
         return tasks
     
+    # 不正なステータス遷移をチェック
     def update_status(self, task_id: int, new_status: TaskStatus) -> None:
         task = self.get_task(task_id)
-        VALID_TRANSITIONS = {
-            TaskStatus.TODO:        [TaskStatus.IN_PROGRESS],
-            TaskStatus.IN_PROGRESS: [TaskStatus.REVIEW, TaskStatus.TODO],
-            TaskStatus.REVIEW:      [TaskStatus.DONE, TaskStatus.IN_PROGRESS],
-            TaskStatus.DONE:        [],   # 変更不可
-            TaskStatus.CANCELLED:   [],   # 変更不可                                                        
-        }    
+        # VALID_TRANSITIONS = {
+        #     TaskStatus.TODO:        [TaskStatus.IN_PROGRESS, TaskStatus.CANCELLED],
+        #     TaskStatus.IN_PROGRESS: [TaskStatus.REVIEW, TaskStatus.TODO, TaskStatus.CANCELLED],
+        #     TaskStatus.REVIEW:      [TaskStatus.DONE, TaskStatus.IN_PROGRESS],
+        #     TaskStatus.DONE:        [],   # 変更不可
+        #     TaskStatus.CANCELLED:   [],   # 変更不可                                                        
+        # }    
         if task is None:
             raise KeyError(f"Task with id {task_id} not found.")
         
         # 不正なステータス遷移をチェック
-        if new_status not in VALID_TRANSITIONS[task.status]:
+        if new_status not in _VALID_TRANSITIONS[task.status]:
             raise ValueError(f"Invalid status transition from {task.status} to {new_status}.")
         
         # タスクのステータスを更新
