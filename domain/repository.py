@@ -90,3 +90,4 @@ class InMemoryTaskRepository(TaskRepository):
         # タスクのステータスを更新
         updated_task = replace(task, status=new_status)  # dataclasses.replace を使用して新しいインスタンスを作成
         self._storage.save(task_id, updated_task)  # 直接ストレージに保存
+        

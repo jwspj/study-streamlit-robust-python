@@ -10,11 +10,10 @@ class TaskStatus(Enum):
 
 # Enums for priority levels of tasks.
 class Priority(Enum):
-    LOW = auto()
-    MEDIUM = auto()
-    HIGH = auto()
-    CRITICAL = auto()
-    
+    LOW = 1
+    MEDIUM = 2
+    HIGH = 3
+    CRITICAL = 4
 
 class ExportFormat(Enum):
     CSV = auto()

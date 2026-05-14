@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import date
-from typing import NewType
-from domain.enums import TaskStatus
+from typing import NewType, Optional
+from domain.enums import TaskStatus, Priority
 
 TaskId = NewType("TaskId", int)  
 
@@ -10,11 +10,11 @@ class Task():
     id: TaskId # TaskIdはintのサブクラスで、TaskId(1)のようにしてインスタンスを作成できます。
     project_id: int
     title: str
-    description: str
+    description: Optional[str]
     status: TaskStatus # TaskStatusはEnumで定義されているため、TaskStatus.TODOのようにして使用します。
-    priority: str
-    assignee: str
-    deadline: date
+    priority: Priority # PriorityもEnumで定義されているため、Priority.HIGHのようにして使用します。
+    assignee: Optional[str]
+    deadline: Optional[date] # Optional型はPythonの標準ライブラリのOptionalクラスを使用します。
     created_at: date
     updated_at: date
  
