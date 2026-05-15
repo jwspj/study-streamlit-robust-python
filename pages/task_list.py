@@ -79,35 +79,35 @@ else:
             st.toast(str(e), icon="🚨")                                                                                              
             st.rerun()
           
-    for task in tasks:
-        st.write(f"task: {task}")
-        # 表形式でタスクを表示する
-        st.subheader(f"タスクID: {task.id} - {task.title}")
-        st.write(f"プロジェクトID: {task.project_id}")
-        st.write(f"説明: {task.description}")
-        # st.write(f"ステータス: {task.status}")
-        #  TaskStatus.TODO -> "TODO" のように表示するために、STATUS_LABELS辞書を使用
-        st.write(f"ステータス: {STATUS_LABELS.get(task.status, '不明')}")
-        new_status = st.selectbox(
-            label="ステータスを変更",
-            options=list(TaskStatus), # Enum 全メンバー                                                                                                                            
-            index=list(TaskStatus).index(task.status), # 現在のステータスをデフォルト選択
-            format_func = lambda s:s.name, # 表示: "TODO", "IN_PROGRESS" ...
-            # format_func = lambda s:STATUS_LABELS[s.name], # 表示: "TODO", "IN_PROGRESS" ...
-            key=f"status_{task.id}")
-        if new_status != task.status:
-            try:
-                ss["repo"].update_status(task.id, new_status)
-                st.toast(f"'{task.title}'を{new_status.name}に変更しました")
-                st.rerun()  # ページをリロードして変更を反映        
-            except Exception as e:
-                st.error(f"ステータスの変更に失敗しました: {e}")
+    # for task in tasks:
+    #     st.write(f"task: {task}")
+    #     # 表形式でタスクを表示する
+    #     st.subheader(f"タスクID: {task.id} - {task.title}")
+    #     st.write(f"プロジェクトID: {task.project_id}")
+    #     st.write(f"説明: {task.description}")
+    #     # st.write(f"ステータス: {task.status}")
+    #     #  TaskStatus.TODO -> "TODO" のように表示するために、STATUS_LABELS辞書を使用
+    #     st.write(f"ステータス: {STATUS_LABELS.get(task.status, '不明')}")
+    #     new_status = st.selectbox(
+    #         label="ステータスを変更",
+    #         options=list(TaskStatus), # Enum 全メンバー                                                                                                                            
+    #         index=list(TaskStatus).index(task.status), # 現在のステータスをデフォルト選択
+    #         format_func = lambda s:s.name, # 表示: "TODO", "IN_PROGRESS" ...
+    #         # format_func = lambda s:STATUS_LABELS[s.name], # 表示: "TODO", "IN_PROGRESS" ...
+    #         key=f"status_{task.id}")
+    #     if new_status != task.status:
+    #         try:
+    #             ss["repo"].update_status(task.id, new_status)
+    #             st.toast(f"'{task.title}'を{new_status.name}に変更しました")
+    #             st.rerun()  # ページをリロードして変更を反映        
+    #         except Exception as e:
+    #             st.error(f"ステータスの変更に失敗しました: {e}")
         
-        # Task.Proiority.HIGH -> "高" のように表示するために、PRIORITY_LABELS辞書を使用
-        st.write(f"優先度: {PRIORITY_LABELS.get(task.priority, '不明')}")
-        st.write(f"担当者: {task.assignee}")
-        st.write(f"締め切り日: {task.deadline}")
-        st.write(f"作成日: {task.created_at}")
-        st.write(f"更新日: {task.updated_at}")
-        st.markdown("---")
+    #     # Task.Proiority.HIGH -> "高" のように表示するために、PRIORITY_LABELS辞書を使用
+    #     st.write(f"優先度: {PRIORITY_LABELS.get(task.priority, '不明')}")
+    #     st.write(f"担当者: {task.assignee}")
+    #     st.write(f"締め切り日: {task.deadline}")
+    #     st.write(f"作成日: {task.created_at}")
+    #     st.write(f"更新日: {task.updated_at}")
+    #     st.markdown("---")
         

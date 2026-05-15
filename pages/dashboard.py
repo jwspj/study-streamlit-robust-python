@@ -44,3 +44,39 @@ fig = px.pie(
     title="タスクのステータス分布"
 )
 st.plotly_chart(fig)
+
+priority_counts = {p.name:sum(1 for t in tasks if t.priority == p) for p in Priority}
+
+st.write(f"### タスクの優先度分布, {priority_counts}")
+fig_bar = px.bar(
+    x = list(priority_counts.keys()),
+    y = list(priority_counts.values()),
+    title="タスクの優先度分布",
+    labels={"x": "優先度", "y": "タスク数"},
+)
+st.plotly_chart(fig_bar)
+
+# 直近期限りスト
+from datetime import timedelta
+today = date.today()
+upcoming = [
+    t for t in tasks
+    if t.status != TaskStatus.DONE
+    and t.deadline <= today + timedelta(days=4)
+    and t.deadline is not None
+]
+
+upcoming_sorted = sorted(upcoming, key=lambda t: t.deadline)[:5]  # 締め切りが近い順にソートして上位5件を表示
+st.subheader("直近の締め切りタスク")
+
+if upcoming_sorted:
+    st.dataframe([{
+        "タイトル": t.title,
+        "締め切り日": t.deadline,
+        "優先度": t.priority.name,
+        "ステータス": t.status.name,
+        "担当者": t.assignee
+    } for t in upcoming_sorted])
+    
+    
+# 
