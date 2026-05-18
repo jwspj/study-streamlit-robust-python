@@ -9,10 +9,10 @@ from dataclasses import replace
 
 
  # ファイルの先頭付近、クラス定義の外に置く
-_VALID_TRANSITIONS: dict[TaskStatus, list[TaskStatus]] = {                                                                                                                
-    TaskStatus.TODO:        [TaskStatus.IN_PROGRESS, TaskStatus.CANCELLED],
-    TaskStatus.IN_PROGRESS: [TaskStatus.REVIEW, TaskStatus.TODO, TaskStatus.CANCELLED],                                                                                   
-    TaskStatus.REVIEW:      [TaskStatus.DONE, TaskStatus.IN_PROGRESS],
+VALID_TRANSITIONS: dict[TaskStatus, list[TaskStatus]] = {                                                                                                                
+    TaskStatus.TODO:        [TaskStatus.IN_PROGRESS, TaskStatus.CANCELLED, TaskStatus.REVIEW, TaskStatus.DONE],
+    TaskStatus.IN_PROGRESS: [TaskStatus.REVIEW, TaskStatus.TODO, TaskStatus.CANCELLED, TaskStatus.DONE],
+    TaskStatus.REVIEW:      [TaskStatus.DONE, TaskStatus.IN_PROGRESS, TaskStatus.TODO, TaskStatus.CANCELLED],
     TaskStatus.DONE:        [],                                                                                                                                           
     TaskStatus.CANCELLED:   [],
 }      
@@ -84,7 +84,7 @@ class InMemoryTaskRepository(TaskRepository):
             raise KeyError(f"Task with id {task_id} not found.")
         
         # 不正なステータス遷移をチェック
-        if new_status not in _VALID_TRANSITIONS[task.status]:
+        if new_status not in VALID_TRANSITIONS[task.status]:
             raise ValueError(f"Invalid status transition from {task.status} to {new_status}.")
         
         # タスクのステータスを更新
